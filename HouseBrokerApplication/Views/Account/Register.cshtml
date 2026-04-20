@@ -1,0 +1,103 @@
+﻿@using HouseBrokerApplication.ViewModel
+@model RegisterVM
+
+@{
+    Layout = "~/Views/_Layout.cshtml";
+    ViewData["Title"] = "Register";
+}
+
+<style>
+    main { padding: 0 !important; }
+
+    .auth-container {
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .form-gap {
+        margin-bottom: 1.5rem !important;
+    }
+
+    .redirect-gap {
+        margin-top: 2.5rem !important;
+    }
+
+    .card-auth {
+        border: 0;
+        border-radius: 1rem;
+        box-shadow: 0 0.5rem 1.25rem rgba(0,0,0,0.08);
+    }
+
+    .brand {
+        width: 64px;
+        height: 64px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: linear-gradient(135deg,#0d6efd,#6610f2);
+        color: white;
+        font-weight: 700;
+        font-size: 1.25rem;
+        margin-bottom: .75rem;
+    }
+</style>
+
+<div class="auth-container">
+    <div class="col-11 col-sm-9 col-md-7 col-lg-5">
+
+        <div class="card card-auth">
+            <div class="card-body p-4 p-md-5">
+
+                <div class="text-center mb-4">
+                    <div class="brand mx-auto">HB</div>
+                    <h2 class="fw-bold text-primary">Create account</h2>
+                </div>
+
+                <form asp-action="Register" method="post" novalidate>
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                    <div class="form-floating form-gap">
+                        <input asp-for="FullName" class="form-control" id="fullNameInput" placeholder="Full name" />
+                        <label for="fullNameInput">Full name</label>
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-floating form-gap">
+                        <input asp-for="Email" class="form-control" id="emailInput" placeholder="Email address" />
+                        <label for="emailInput">Email address</label>
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-floating form-gap">
+                        <input asp-for="Password" type="password" class="form-control" id="passwordInput" placeholder="Password" />
+                        <label for="passwordInput">Password</label>
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-gap">
+                        <label class="form-label small fw-semibold">Role</label>
+                        <select asp-for="SelectedRole" class="form-select">
+                            <option value="HouseSeeker">HouseSeeker</option>
+                            <option value="Broker">Broker</option>
+                        </select>
+                        <span asp-validation-for="SelectedRole" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm">Create account</button>
+                    </div>
+                </form>
+
+                <div class="text-center redirect-gap">
+                    <p class="text-muted small mb-2">Already have an account?</p>
+                    <a asp-action="Login" class="btn btn-outline-primary btn-sm rounded-pill px-4">Sign in</a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
